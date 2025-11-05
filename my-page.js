@@ -1,5 +1,5 @@
 data = {
-    name: "Nombre completo del estudiante",
-    matricula: "Su matrícula sin guiones",
-    url : "su-url-personal-o-de-pagina-publicada"
+    name: "César Santiago",
+    matricula: "202300852",
+    url: "https://api-tienda-cejass.netlify.app/"
 }

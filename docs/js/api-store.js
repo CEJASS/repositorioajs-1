@@ -1,42 +1,35 @@
 // URLs de la API
-const API_URL = 'https://fakestoreapi.com';
-const PRODUCTS_ENDPOINT = `${API_URL}/products`;
+const API_URL = 'https://fakestoreapi.com/products';
 
 // Referencias a elementos del DOM
-const productsContainer = document.getElementById('productsContainer');
-const offersContainer = document.getElementById('offersContainer');
-const carouselContent = document.getElementById('carouselContent');
+const catalogoElement = document.getElementById('catalogo');
+const ofertasElement = document.getElementById('ofertas');
+const carruselElement = document.getElementById('carrusel');
+const carruselContent = carruselElement.querySelector('.carousel-inner');
 const productModal = document.getElementById('productModal');
 
-// Función para cargar todos los productos
-async function loadProducts() {
+// Función principal para obtener productos
+async function obtenerProductos() {
     try {
-        const response = await fetch(PRODUCTS_ENDPOINT);
+        const response = await fetch('https://fakestoreapi.com/products');
         const products = await response.json();
-        
-        // Mostrar todos los productos en el catálogo
-        displayProducts(products);
-        
-        // Mostrar ofertas específicas (productos 1, 4 y 7)
-        displayOffers(products);
-        
-        // Mostrar carrusel con 3 productos aleatorios
-        displayCarousel(products);
+        return products;
     } catch (error) {
         console.error('Error al cargar los productos:', error);
+        return [];
     }
 }
 
-// Función para mostrar los productos en el catálogo
-function displayProducts(products) {
-    productsContainer.innerHTML = products.map(product => `
+// Función para mostrar el catálogo completo
+function mostrarCatalogo(productos) {
+    catalogoElement.innerHTML = productos.map(product => `
         <div class="col-md-4 mb-4">
             <div class="card h-100">
                 <img src="${product.image}" class="card-img-top" alt="${product.title}">
                 <div class="card-body">
                     <h5 class="card-title">${product.title}</h5>
                     <p class="card-text">$${product.price}</p>
-                    <button class="btn btn-primary" onclick="showProductDetails(${product.id})">
+                    <button class="btn btn-primary" onclick="mostrarDetalles(${product.id})">
                         Ver detalles
                     </button>
                 </div>
@@ -46,11 +39,11 @@ function displayProducts(products) {
 }
 
 // Función para mostrar las ofertas
-function displayOffers(products) {
-    const offerIndices = [0, 3, 6]; // Índices para los productos 1, 4 y 7
-    const offers = offerIndices.map(index => products[index]);
+function mostrarOfertas(productos) {
+    // Seleccionar productos específicos (1º, 4º y 7º)
+    const productosSeleccionados = productos.filter((_, index) => [0, 3, 6].includes(index));
     
-    offersContainer.innerHTML = offers.map(product => `
+    ofertasElement.innerHTML = productosSeleccionados.map(product => `
         <div class="col-md-4 mb-4">
             <div class="card h-100">
                 <div class="offer-badge">Oferta</div>
@@ -61,7 +54,7 @@ function displayOffers(products) {
                         <span class="text-decoration-line-through">$${(product.price * 1.2).toFixed(2)}</span>
                         <span class="text-danger fw-bold">$${product.price}</span>
                     </p>
-                    <button class="btn btn-danger" onclick="showProductDetails(${product.id})">
+                    <button class="btn btn-danger" onclick="mostrarDetalles(${product.id})">
                         Ver oferta
                     </button>
                 </div>
@@ -71,18 +64,18 @@ function displayOffers(products) {
 }
 
 // Función para mostrar el carrusel
-function displayCarousel(products) {
+function mostrarCarrusel(productos) {
     // Seleccionar 3 productos aleatorios
-    const randomProducts = [...products]
+    const randomProducts = [...productos]
         .sort(() => Math.random() - 0.5)
         .slice(0, 3);
     
-    carouselContent.innerHTML = randomProducts.map((product, index) => `
+    carruselContent.innerHTML = randomProducts.map((product, index) => `
         <div class="carousel-item ${index === 0 ? 'active' : ''}">
             <img src="${product.image}" class="d-block w-100" alt="${product.title}">
             <div class="carousel-caption d-none d-md-block">
                 <h5>${product.title}</h5>
-                <button class="btn btn-light" onclick="showProductDetails(${product.id})">
+                <button class="btn btn-light" onclick="mostrarDetalles(${product.id})">
                     Ver detalles
                 </button>
             </div>
@@ -91,7 +84,7 @@ function displayCarousel(products) {
 }
 
 // Función para mostrar los detalles del producto en el modal
-async function showProductDetails(productId) {
+async function mostrarDetalles(productId) {
     try {
         const response = await fetch(`${PRODUCTS_ENDPOINT}/${productId}`);
         const product = await response.json();
@@ -122,5 +115,10 @@ async function showProductDetails(productId) {
     }
 }
 
-// Cargar los productos al iniciar la página
-loadProducts();
+// Inicialización cuando el DOM está cargado
+document.addEventListener('DOMContentLoaded', async () => {
+    const productos = await obtenerProductos();
+    mostrarCatalogo(productos);
+    mostrarOfertas(productos);
+    mostrarCarrusel(productos);
+});

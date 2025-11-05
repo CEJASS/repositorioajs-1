@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tienda Online</title>
+    <title>Ejercicio 7 - Tienda Online API</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/api-store.css" rel="stylesheet">
 </head>
@@ -18,15 +18,15 @@
         <!-- Carrusel -->
         <section class="mb-5">
             <h2>Productos Destacados</h2>
-            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner" id="carouselContent">
+            <div id="carrusel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner" id="carousel-content">
                     <!-- Contenido del carrusel se cargará dinámicamente -->
                 </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Anterior</span>
                 </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Siguiente</span>
                 </button>
@@ -36,7 +36,7 @@
         <!-- Ofertas -->
         <section class="mb-5">
             <h2>Ofertas Especiales</h2>
-            <div class="row" id="offersContainer">
+            <div class="row" id="ofertas">
                 <!-- Las ofertas se cargarán dinámicamente -->
             </div>
         </section>
@@ -44,7 +44,7 @@
         <!-- Catálogo de Productos -->
         <section>
             <h2>Catálogo Completo</h2>
-            <div class="row" id="productsContainer">
+            <div class="row" id="catalogo">
                 <!-- Los productos se cargarán dinámicamente -->
             </div>
         </section>
